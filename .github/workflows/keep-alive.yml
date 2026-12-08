@@ -15,7 +15,7 @@ jobs:
           SUPABASE_KEY: sb_publishable_Yhy2Za69j-OgCbjkjg_1fw_chTVAYGi
         run: |
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-            "$SUPABASE_URL/rest/v1/" \
+            "$SUPABASE_URL/auth/v1/health" \
             -H "apikey: $SUPABASE_KEY")
           echo "HTTP $STATUS"
           [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 300 ] \
