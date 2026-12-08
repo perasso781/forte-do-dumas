@@ -1,0 +1,23 @@
+name: Manter Supabase ativo
+
+on:
+  schedule:
+    - cron: '0 12 */3 * *'   # meio-dia UTC a cada 3 dias
+  workflow_dispatch:          # também roda na mão
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta keep-alive
+        env:
+          SUPABASE_URL: https://neykczyfeqrxejylfbcw.supabase.co
+          SUPABASE_KEY: sb_publishable_Yhy2Za69j-OgCbjkjg_1fw_chTVAYGi
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "$SUPABASE_URL/rest/v1/" \
+            -H "apikey: $SUPABASE_KEY")
+          echo "HTTP $STATUS"
+          [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 300 ] \
+            && echo "Supabase ativo." \
+            || { echo "Resposta inesperada: $STATUS"; exit 1; }
